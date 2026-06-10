@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/scottdurow/SparkleXrm/master/spkl/spkl.schema.json",
+  "comment": "spkl deployment descriptor — run: spkl plugins deploy",
+  "plugins": [
+    {
+      "solution": "HalyseCreditLimitSolution",
+      "assemblypath": "../src/bin/Release/net462/Halyse.D365.CreditLimitPlugin.dll",
+      "steps": [
+        {
+          "class": "Halyse.D365.CreditLimitPlugin.CreditLimitEnforcementPlugin",
+          "description": "Halyse: Credit Limit Enforcement on Opportunity Update (Pre-Operation Sync)",
+          "entitylogicalname": "opportunity",
+          "message": "Update",
+          "stage": "20",
+          "mode": "0",
+          "rank": "1",
+          "filteringattributes": "estimatedvalue",
+          "images": [
+            {
+              "name": "PreImage",
+              "imagetype": "0",
+              "attributes": "estimatedvalue,customerid,name,ownerid,statuscode"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

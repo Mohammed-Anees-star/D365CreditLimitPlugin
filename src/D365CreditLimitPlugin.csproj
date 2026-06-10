@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net462</TargetFramework>
+    <AssemblyName>Halyse.D365.CreditLimitPlugin</AssemblyName>
+    <RootNamespace>Halyse.D365.CreditLimitPlugin</RootNamespace>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Company>Halyse Technologies</Company>
+    <Description>Dynamics 365 Plugin: Synchronous credit limit enforcement on Opportunity update.</Description>
+    <Optimize>true</Optimize>
+    <Nullable>enable</Nullable>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+
+  <!--
+    D365 plugins MUST target net462 (full .NET Framework 4.6.2).
+    Microsoft.CrmSdk.CoreAssemblies ships the IPlugin / IOrganizationService interfaces.
+    ILMerge is used in CI to bundle everything into a single signed assembly.
+  -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CrmSdk.CoreAssemblies" Version="9.0.2.52" />
+  </ItemGroup>
+
+</Project>
